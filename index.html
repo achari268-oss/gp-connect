@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GP CONNECT</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1565C0">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="icon" href="logo.png">
+</head>
+
+<body>
+
+<div class="login-page">
+
+<div class="login-box">
+
+<img src="logo.png" class="logo" alt="GP CONNECT">
+
+<h1>GP CONNECT</h1>
+
+<p class="subtitle">
+Offline Communication App
+</p>
+
+<input
+type="text"
+id="username"
+placeholder="Username">
+
+<input
+type="password"
+id="password"
+placeholder="Password">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GP CONNECT</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b5ed7">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef3f8;
+}
+
+.header{
+background:#0b5ed7;
+color:white;
+padding:20px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+
+.profile{
+background:white;
+margin:15px;
+padding:15px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.profile img{
+width:120px;
+height:120px;
+border-radius:20px;
+object-fit:cover;
+}
+
+.profile h2{
+margin-top:10px;
+color:#0b5ed7;
+}
+
+.profile p{
+color:gray;
+margin-top:5px;
+}
+
+.features{
+padding:15px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 10px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:60px;
+height:60px;
+}
+
+.card h3{
+margin-top:10px;
+font-size:16px;
+color:#333;
+}
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#0b5ed7;
+display:flex;
+justify-content:space-around;
+padding:12px;
+}
+
+.bottom-nav a{
+color:white;
+text-decoration:none;
+font-size:15px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+  <button class="login-btn" onclick="login()">
+    Login
+</button>
+
+<script>
+function login() {
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if(username === "" || password === ""){
+        alert("Please enter Username and Password");
+        return;
+    }
+
+    localStorage.setItem("username", username);
+
+    window.location.href = "home.html";
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js');
+  });
+}
+</script>
+
+</body>
+</html>

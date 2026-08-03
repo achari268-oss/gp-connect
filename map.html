@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GP CONNECT - Offline Map</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef4fb;
+}
+
+.header{
+background:#1565C0;
+color:white;
+padding:18px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.map{
+margin:20px;
+height:400px;
+background:white;
+border-radius:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.map img{
+width:120px;
+margin-bottom:20px;
+}
+
+button{
+padding:15px 30px;
+background:#1565C0;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0D47A1;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+🗺 GP CONNECT Offline Map
+</div>
+
+<div class="map">
+
+<img src="https://img.icons8.com/color/240/worldwide-location.png">
+
+<h2>Offline Map</h2>
+
+<p style="margin:15px;color:gray;text-align:center;">
+Offline maps will be available here.
+</p>
+
+<button onclick="alert('Offline Map feature coming soon!')">
+Open Map
+</button>
+
+</div>
+<div class="topbar">
+
+<button class="back-btn" onclick="history.back()">←</button>
+
+<h2>Offline Map</h2>
+
+<button class="menu-btn">☰</button>
+
+</div>
+
+<div class="search-box">
+
+<input
+type="text"
+placeholder="Search location...">
+
+<button>🔍</button>
+
+</div>
+
+<div class="status">
+
+📶 Offline Mode Enabled
+
+</div>
+<div class="floating-buttons">
+
+<button class="gps-btn" onclick="myLocation()">
+📍
+</button>
+
+<button class="zoom-btn" onclick="zoomIn()">
++
+</button>
+
+<button class="zoom-btn" onclick="zoomOut()">
+−
+</button>
+
+<button class="compass-btn">
+🧭
+</button>
+
+</div>
+
+<div class="bottom-sheet">
+
+<h3>Current Location</h3>
+
+<p id="locationText">
+Searching location...
+</p>
+
+<button onclick="myLocation()">
+Refresh Location
+</button>
+
+</div>
+
+<script>
+
+function myLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+document.getElementById("locationText").innerHTML=
+"Latitude : "+position.coords.latitude+
+"<br>Longitude : "+position.coords.longitude;
+
+});
+
+}else{
+
+alert("GPS not supported");
+
+}
+
+}
+
+function zoomIn(){
+
+alert("Zoom In (Demo)");
+
+}
+
+function zoomOut(){
+
+alert("Zoom Out (Demo)");
+
+}
+
+</script>
+
+</body>
+</html>

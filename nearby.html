@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nearby Users</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef3f8;
+}
+
+.header{
+background:#1565C0;
+color:white;
+padding:18px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.search{
+padding:15px;
+background:white;
+}
+
+.search input{
+width:100%;
+padding:12px;
+border-radius:25px;
+border:1px solid #ccc;
+}
+
+.user-card{
+margin:15px;
+background:white;
+border-radius:18px;
+padding:15px;
+display:flex;
+align-items:center;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.user-card img{
+width:60px;
+height:60px;
+border-radius:50%;
+margin-right:15px;
+}
+
+.info{
+flex:1;
+}
+
+.info h3{
+color:#1565C0;
+}
+
+.status{
+color:green;
+font-size:14px;
+}
+
+.distance{
+font-size:13px;
+color:gray;
+margin-top:5px;
+}
+
+.actions button{
+margin-top:8px;
+padding:8px 12px;
+border:none;
+border-radius:10px;
+background:#1565C0;
+color:white;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+👥 Nearby Users
+</div>
+
+<div class="search">
+<input type="text" placeholder="Search nearby user...">
+</div>
+<div class="user-card">
+
+<img src="https://img.icons8.com/color/96/user.png">
+
+<div class="info">
+
+<h3>Rahul</h3>
+
+<p class="status">🟢 Online</p>
+
+<p class="distance">120 meters away</p>
+
+<div class="actions">
+<button onclick="location.href='chat.html'">💬 Chat</button>
+<button onclick="alert('Calling Rahul...')">📞 Call</button>
+</div>
+
+</div>
+
+</div>
+
+<div class="user-card">
+
+<img src="https://img.icons8.com/color/96/user-female-circle.png">
+
+<div class="info">
+
+<h3>Priya</h3>
+
+<p class="status">🟢 Online</p>
+
+<p class="distance">350 meters away</p>
+
+<div class="actions">
+<button onclick="location.href='chat.html'">💬 Chat</button>
+<button onclick="alert('Calling Priya...')">📞 Call</button>
+</div>
+
+</div>
+
+</div>
+
+<div class="user-card">
+
+<img src="https://img.icons8.com/color/96/user.png">
+
+<div class="info">
+
+<h3>Arjun</h3>
+
+<p class="status" style="color:red;">🔴 Offline</p>
+
+<p class="distance">1.2 km away</p>
+
+<div class="actions">
+<button onclick="location.href='chat.html'">💬 Chat</button>
+<button onclick="alert('User is offline')">📞 Call</button>
+</div>
+
+</div>
+
+</div>
+
+<div style="text-align:center;padding:20px;">
+
+<button onclick="alert('Refreshing nearby users...')"
+style="padding:15px 30px;
+background:#1565C0;
+color:white;
+border:none;
+border-radius:12px;
+font-size:16px;">
+
+🔄 Refresh Nearby Users
+
+</button>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GP CONNECT - Settings</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef4fb;
+}
+
+.header{
+background:#1565C0;
+color:white;
+padding:20px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.settings{
+padding:15px;
+}
+
+.item{
+background:white;
+margin-bottom:12px;
+padding:18px;
+border-radius:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 5px 15px rgba(0,0,0,.12);
+cursor:pointer;
+transition:.3s;
+}
+
+.item:hover{
+background:#1565C0;
+color:white;
+}
+
+.switch{
+width:45px;
+height:25px;
+background:#ccc;
+border-radius:20px;
+position:relative;
+}
+
+.switch::after{
+content:"";
+width:20px;
+height:20px;
+background:white;
+border-radius:50%;
+position:absolute;
+top:2.5px;
+left:3px;
+transition:.3s;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+⚙ GP CONNECT Settings
+</div>
+
+<div class="settings">
+    <div class="item" onclick="toggleDarkMode()">
+<span>🌙 Dark Mode</span>
+<div class="switch"></div>
+</div>
+
+<div class="item" onclick="alert('Notifications Enabled')">
+<span>🔔 Notifications</span>
+<div class="switch"></div>
+</div>
+
+<div class="item" onclick="alert('Offline Mode Enabled')">
+<span>📶 Offline Mode</span>
+<div class="switch"></div>
+</div>
+
+<div class="item" onclick="alert('Language: English')">
+<span>🌐 Language</span>
+<span>English ›</span>
+</div>
+
+<div class="item" onclick="alert('Privacy Settings')">
+<span>🔒 Privacy</span>
+<span>›</span>
+</div>
+
+<div class="item" onclick="alert('Storage: 24 MB Used')">
+<span>💾 Storage</span>
+<span>24 MB ›</span>
+</div>
+
+<div class="item" onclick="alert('GP CONNECT Version 2.0')">
+<span>ℹ About</span>
+<span>›</span>
+</div>
+
+<div class="item" onclick="window.location.href='profile.html'">
+<span>👤 Profile</span>
+<span>›</span>
+</div>
+
+<div class="item" onclick="window.location.href='index.html'">
+<span style="color:#d32f2f;">🚪 Logout</span>
+<span>›</span>
+</div>
+
+</div>
+
+<script>
+function toggleDarkMode(){
+document.body.classList.toggle("dark");
+}
+</script>
+
+<style>
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark .item{
+background:#1f1f1f;
+color:white;
+}
+
+.dark .header{
+background:#000;
+}
+</style>
+
+</body>
+</html>

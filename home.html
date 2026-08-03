@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GP CONNECT</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef4fb;
+padding-bottom:80px;
+}
+
+.header{
+background:#0b5ed7;
+color:white;
+padding:20px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+
+.profile{
+background:white;
+margin:15px;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+text-align:center;
+}
+
+.profile img{
+width:100px;
+height:100px;
+border-radius:20px;
+}
+
+.profile h2{
+margin-top:10px;
+color:#0b5ed7;
+}
+
+.profile p{
+color:#777;
+margin-top:5px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+padding:15px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+padding:20px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.12);
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:60px;
+height:60px;
+}
+
+.card h3{
+margin-top:10px;
+font-size:16px;
+color:#333;
+}
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#0b5ed7;
+display:flex;
+justify-content:space-around;
+padding:15px;
+}
+
+.bottom a{
+color:white;
+text-decoration:none;
+font-size:15px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+GP CONNECT
+</div>
+
+<div class="profile">
+
+<img src="logo.png">
+
+<h2>Welcome</h2>
+
+<p id="userName"></p>
+
+</div>
+
+<div class="grid">
+  <div class="card" onclick="location.href='chat.html'">
+<img src="https://img.icons8.com/color/96/chat.png">
+<h3>Chat</h3>
+</div>
+
+<div class="card" onclick="location.href='map.html'">
+<img src="https://img.icons8.com/color/96/map.png">
+<h3>Offline Map</h3>
+</div>
+
+<div class="card" onclick="location.href='nearby.html'">
+<img src="https://img.icons8.com/color/96/group.png">
+<h3>Nearby Users</h3>
+</div>
+
+<div class="card" onclick="location.href='photos.html'">
+<img src="https://img.icons8.com/color/96/camera.png">
+<h3>Camera</h3>
+</div>
+
+<div class="card" onclick="location.href='compass.html'">
+<img src="https://img.icons8.com/color/96/compass.png">
+<h3>Compass</h3>
+</div>
+
+<div class="card" onclick="location.href='sos.html'">
+<img src="https://img.icons8.com/color/96/alarm.png">
+<h3>SOS</h3>
+</div>
+
+<div class="card" onclick="location.href='profile.html'">
+<img src="https://img.icons8.com/color/96/user.png">
+<h3>Profile</h3>
+</div>
+
+<div class="card" onclick="location.href='settings.html'">
+<img src="https://img.icons8.com/color/96/settings.png">
+<h3>Settings</h3>
+</div>
+
+<div class="card" onclick="location.href='search.html'">
+<img src="https://img.icons8.com/color/96/search.png">
+<h3>Search</h3>
+</div>
+
+<div class="card" onclick="location.href='files.html'">
+<img src="https://img.icons8.com/color/96/folder-invoices.png">
+<h3>Files</h3>
+</div>
+
+</div>
+
+<div class="bottom">
+<a href="home.html">🏠 Home</a>
+<a href="search.html">🔍 Search</a>
+<a href="settings.html">⚙ Settings</a>
+<a href="profile.html">👤 Profile</a>
+</div>
+
+<script>
+document.getElementById("userName").innerHTML =
+localStorage.getItem("username") || "Prasad";
+</script>
+
+</body>
+</html>

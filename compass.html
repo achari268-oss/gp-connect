@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>GP CONNECT Compass</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef4fb;
+text-align:center;
+}
+
+.header{
+background:#1565C0;
+color:white;
+padding:18px;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+padding:25px;
+}
+
+.compass{
+width:260px;
+height:260px;
+margin:30px auto;
+border-radius:50%;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+#needle{
+font-size:120px;
+transition:transform .3s;
+}
+
+.direction{
+font-size:28px;
+font-weight:bold;
+color:#1565C0;
+margin-top:20px;
+}
+
+button{
+margin-top:25px;
+padding:15px 30px;
+border:none;
+border-radius:12px;
+background:#1565C0;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+🧭 GP CONNECT Compass
+
+</div>
+
+<div class="container">
+
+<div class="compass">
+
+<div id="needle">🧭</div>
+
+</div>
+
+<div class="direction" id="direction">
+
+North
+
+</div>
+
+<button onclick="startCompass()">
+
+Start Compass
+
+</button>
+<script>
+
+function startCompass(){
+
+if(window.DeviceOrientationEvent){
+
+window.addEventListener("deviceorientation",function(event){
+
+let heading=event.alpha;
+
+if(heading==null){
+
+document.getElementById("direction").innerHTML="Compass Not Supported";
+
+return;
+
+}
+
+document.getElementById("needle").style.transform=
+"rotate("+heading+"deg)";
+
+document.getElementById("direction").innerHTML=
+Math.round(heading)+"°";
+
+});
+
+}else{
+
+demoCompass();
+
+}
+
+}
+
+function demoCompass(){
+
+let angle=0;
+
+setInterval(function(){
+
+angle+=5;
+
+if(angle>=360) angle=0;
+
+document.getElementById("needle").style.transform=
+"rotate("+angle+"deg)";
+
+document.getElementById("direction").innerHTML=
+angle+"° Demo";
+
+},200);
+
+}
+
+</script>
+
+</div>
+
+</body>
+
+</html>

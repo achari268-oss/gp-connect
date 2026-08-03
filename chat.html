@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GP CONNECT - Chat</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef3f8;
+display:flex;
+flex-direction:column;
+height:100vh;
+}
+
+.header{
+background:#1565C0;
+color:white;
+padding:18px;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+}
+
+.chat-box{
+flex:1;
+overflow-y:auto;
+padding:15px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.left{
+background:white;
+padding:12px;
+border-radius:15px;
+max-width:70%;
+align-self:flex-start;
+box-shadow:0 3px 8px rgba(0,0,0,.15);
+}
+
+.right{
+background:#1565C0;
+color:white;
+padding:12px;
+border-radius:15px;
+max-width:70%;
+align-self:flex-end;
+box-shadow:0 3px 8px rgba(0,0,0,.15);
+}
+
+.input-area{
+display:flex;
+padding:10px;
+background:white;
+border-top:1px solid #ddd;
+}
+
+.input-area input{
+flex:1;
+padding:12px;
+border:1px solid #ccc;
+border-radius:25px;
+outline:none;
+font-size:16px;
+}
+
+.input-area button{
+margin-left:10px;
+padding:12px 20px;
+background:#1565C0;
+color:white;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+}
+
+.input-area button:hover{
+background:#0D47A1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+💬 GP CONNECT Chat
+</div>
+
+<div class="chat-box" id="chatBox">
+
+<div class="left">
+Hello! Welcome to GP CONNECT.
+</div>
+
+<div class="right">
+Hi! Ready to chat.
+</div>
+
+</div>
+
+<div class="input-area">
+
+<input
+type="text"
+id="message"
+placeholder="Type a message...">
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+</div>
+<script>
+function sendMessage(){
+
+let input=document.getElementById("message");
+
+let text=input.value.trim();
+
+if(text==="") return;
+
+let chat=document.getElementById("chatBox");
+
+let msg=document.createElement("div");
+
+msg.className="right";
+
+msg.innerHTML=text;
+
+chat.appendChild(msg);
+
+chat.scrollTop=chat.scrollHeight;
+
+input.value="";
+
+setTimeout(function(){
+
+let reply=document.createElement("div");
+
+reply.className="left";
+
+reply.innerHTML="Message received ✓";
+
+chat.appendChild(reply);
+
+chat.scrollTop=chat.scrollHeight;
+
+},800);
+
+}
+</script>
+
+</body>
+</html>

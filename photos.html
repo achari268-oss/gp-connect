@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>GP CONNECT Camera</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef4fb;
+}
+
+.header{
+background:#1565C0;
+color:white;
+padding:18px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+padding:20px;
+}
+
+.preview{
+
+height:260px;
+
+background:white;
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+overflow:hidden;
+
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.preview img{
+
+max-width:100%;
+
+max-height:100%;
+
+}
+
+.buttons{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:15px;
+
+margin-top:20px;
+
+}
+
+button{
+
+padding:16px;
+
+border:none;
+
+border-radius:15px;
+
+background:#1565C0;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#0d47a1;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+📷 Camera & Gallery
+
+</div>
+
+<div class="container">
+
+<div class="preview">
+
+<img
+id="preview"
+src="https://img.icons8.com/color/240/camera.png">
+
+</div>
+
+<input
+type="file"
+id="photo"
+accept="image/*"
+style="display:none">
+
+<div class="buttons">
+
+<button onclick="document.getElementById('photo').click()">
+
+📷 Choose Photo
+
+</button>
+
+<button onclick="alert('Sharing feature coming soon')">
+
+📤 Share
+
+</button>
+
+</div>
+<script>
+
+const photo=document.getElementById("photo");
+const preview=document.getElementById("preview");
+
+photo.addEventListener("change",function(){
+
+const file=photo.files[0];
+
+if(file){
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+preview.src=e.target.result;
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+function savePhoto(){
+
+alert("Photo saved successfully!");
+
+}
+
+function deletePhoto(){
+
+preview.src="https://img.icons8.com/color/240/camera.png";
+
+photo.value="";
+
+alert("Photo deleted!");
+
+}
+
+</script>
+
+<div class="buttons">
+
+<button onclick="savePhoto()">
+
+💾 Save
+
+</button>
+
+<button onclick="deletePhoto()">
+
+🗑 Delete
+
+</button>
+
+</div>
+
+</div>
+
+</body>
+</html>
